@@ -79,7 +79,7 @@
   });
 
   // ---------- 배치 제안 (서재 배치안 · 화장대 위치) ----------
-  const propSel = { study: 'A', vanity: '1' }, propGroups = { study: {}, vanity: {} };
+  const propSel = { study: 'E', vanity: '1' }, propGroups = { study: {}, vanity: {} };
   function drawProp(kind, id, list) {
     const g = el('g', {}, gFurn); propGroups[kind][id] = g;
     list.forEach(f => {

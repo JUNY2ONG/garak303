@@ -491,7 +491,7 @@ body.film #card,body.film #measBar,body.film #toast,body.film #mapWrap,body.film
 <div id="fatal"></div>
 
 <script type="text/plain" data-file="HANDOFF.md" id="handoff">
-# 우리집 3D 도면 — 작업 인계 문서 (18차까지 반영)
+# 우리집 3D 도면 — 작업 인계 문서 (19차까지 반영)
 
 이 문서는 `house-3d.html` 안에 들어 있다. **이 HTML 파일 하나만 있으면** 소스 전부를 꺼내 수정하고 다시 빌드할 수 있다. (`house-plan.html`은 같은 소스에서 함께 만들어지므로 따로 들고 다닐 필요 없음.)
 
@@ -609,6 +609,7 @@ LG 워시콤보 FC2521UX6CX (700 × 990 × 885).
 ### 마감재 (마감재표)
 바닥 LX 지아사랑애 소프트스톤 2.7T (밝은 그레이지 스톤, 600각 가정) / 현관 아주세라믹 612-30 (600 × 1200) / 벽지 LX 베스띠 디아 회벽 블랑 그레이 (벽·천장 모두, 색은 견본 이미지 기준) / 도어필름 보닥 LW101 (밝은 베이지 오크) / 문선·걸레받이 보닥 S126 / 상부장 한솔 미카도화이트 SM / 하부장(→ LW101 톤) / 상판 판테온 갤럭시 어반 화이트 / 주방 벽 타일 아주세라믹 88015 (800 × 800).
 ### 서재
+- **19차: 사용자가 직접 그린 E안이 기본안** (`studyPlans`의 `E`, 앱 · 평면도 · 소개 영상 모두 E안). 책상 200 × 80을 아래쪽 벽(주방 쪽, y 135~215)에 붙이고 문 쪽 벽에서 100(문 열림 85 + 15) → x 698~898. 창 아래 무인양품 SUS선반 와이드 S 2개(860 × 410 × 830, 왼쪽 벽에서 2 → y 2~174), 문 옆 벽에 와이드 L(860 × 410 × 1755, y 2~88), 허먼밀러 의자 2개(책상 앞 38, 모델 미정 → 메시 의자로 그림). 선반 치수는 사용자 확인 실측. 모델은 `04-furniture.js`의 `BUILD_F.sus`(중간 선반 높이는 사진 비율 근사). 책상 상판·다리·높이 72와 선반 위 소품은 가정. 화장대 ③과 와이드 L이 겹침.
 조건: 2명이 동시에 PC, 32인치 모니터 2대. "감성적이면서 알찬" 배치안 여러 개를 버튼으로 전환(현재 A 우드 스튜디오 / B 창가 카페 / C ㄱ자 코너 / D 마주 보기). 안마다 컨셉·좋은 점·아쉬운 점·치수. **A안에는 창 아래 벽을 가로로 꽉 채우는 낮은 장**(폭 215, **창턱 112 바로 밑까지 — 상판 윗면 약 110, 창틀과 1~2cm 여유**, 깊이 가정)을 둔다 (8차 요청. 처음의 '100 이하'는 취소됨). 9차: 장과 책상의 간섭을 줄이라는 요청으로 상판 280 → 240(1인당 120), 장 깊이 38 → 32, 책상 끝 ~ 장 54 · 창 쪽 의자 ~ 장 약 86으로 정함.
 ### UI에 대한 사용자 결정
 - 보기 옵션 시트: '옷 예시'·'평면 지도' 항목 없음. 시트에서 배치안을 눌러도 **시트가 닫히지 않고 설명 카드도 자동으로 뜨지 않음**(설명은 링크/‘설명’ 버튼으로만).
@@ -647,7 +648,7 @@ LG 워시콤보 FC2521UX6CX (700 × 990 × 885).
 **집 소개 영상(약 1분 20초, 오른쪽 위 버튼)** · 방 바로가기(사진 시점) · 방 안 드래그 둘러보기 · 바닥 탭 이동 · 가구/가전/창/문 탭 정보 카드 · 창·높이 치수 · 두 점 거리 재기 · 평면 지도(탭 이동) · 벽 전체/투명/낮게 · 문 열림 · 가구 on/off · 이름표 · 리클라이너·모션베드 펼치기 · 서재 배치안 / 화장대 위치 전환 · 낮/저녁 조명 · 화질 자동/수동 · 메모(가정·주의·인계 정보).
 
 ## 7-1. 집 소개 영상 (`src/3d/08-film-*.js`, 10차 · 11차에 구조 개편)
-- 구성(약 80초): 오프닝(제목 → 평면에 벽·실측 치수선이 그려짐 → 벽이 현관에서부터 물결처럼 올라옴 → 가구가 방 순서대로 등장) → 01 현관(현관문·중문이 열리며 걸어 들어감) → 02 거실(끊지 않고 이어짐) → 03 주방 → 04 서재(**A안만** — 12차 사용자 결정. 영상 내내 A안으로 고정하고 끝나면 보던 안으로 되돌림. 다른 안을 영상에 넣지 말 것) → 05 옷방 → 마감재(실제 재질 무늬 견본 판) → 06 침실(저녁 조명) → 엔딩(저녁 전경 + 다시 보기 / 직접 둘러보기).
+- 구성(약 80초): 오프닝(제목 → 평면에 벽·실측 치수선이 그려짐 → 벽이 현관에서부터 물결처럼 올라옴 → 가구가 방 순서대로 등장) → 01 현관(현관문·중문이 열리며 걸어 들어감) → 02 거실(끊지 않고 이어짐) → 03 주방 → 04 서재(**E안** — 19차에 사용자가 그린 배치로 바꿈. 12차에는 A안만이었음. 영상 내내 E안으로 고정하고 끝나면 보던 안으로 되돌림. 여러 안을 돌려 보여 주지 말 것) → 05 옷방 → 마감재(실제 재질 무늬 견본 판) → 06 침실(저녁 조명) → 엔딩(저녁 전경 + 다시 보기 / 직접 둘러보기).
 - 원리: 영상 시간 `film.t`(초) 하나로 카메라·문·조명·자막이 정해진다. 장면은 `SCENES` 표(`dur`, `fx`, `enter`, `update(tl)`, `cues: [[초, 함수]]`), 카메라는 `fTrack([[초, 눈 x, y, 높이, 보는 곳 x, y, 높이, 화각 배율], …])` (평면 cm 좌표, 키 사이는 속도가 이어지는 곡선). 재생 중에는 `09-main.js`의 그리기 루프가 `stepNav` 대신 `filmStep`을 부른다.
 - 화면 글자(제목·장면 이름·단계 자막·마감재 판)는 CSS 애니메이션(지연 = `--d` + 건너뛰기 보정 `--o`), 3D 위치를 따라다니는 것(안내선 상자 `callout`/`coProd`, 치수선 `dimLine`, 방 이름 `roomTag`, 도면 벽 `planDraw`)과 위치 지도(`locDraw`)는 매 프레임 계산. 장면 사이는 3겹 가림막(`wipe`)으로 넘어가고 그 사이에 카메라·조명을 바꾼다.
 - **화면 효과(11차)**: `00-core.js`의 후처리에 빛 번짐(1/4·1/8 크기 2단) · 초점 흐림(초점 = 카메라가 보는 곳까지 거리, 자동) · 색보정(대비·따뜻함·채도) · 가장자리 어둡게 · 필름 입자를 넣었다. 값은 전역 `fx`이고 기본 `FX0`이면 예전 화면과 같다. **영상만** 장면마다 `FXP`(open/day/night/end)로 바꾸고 끝나면 되돌린다. 화질 '낮음'(후처리 없음)에서는 캔버스에 CSS 필터로 간단히 보정.
@@ -658,7 +659,7 @@ LG 워시콤보 FC2521UX6CX (700 × 990 × 885).
 - 검증: `window.__house.film.seek(초, true)` → 그 시각에서 멈춘 화면(글자 애니메이션도 그 시각 상태). 장면 시작 시각: 오프닝 0 / 현관 14 / 거실 21.5 / 주방 31 / 서재 39.5 / 옷방 48 / 마감재 55.5 / 침실 63.5 / 엔딩 72.5. `window.__house.fx`로 효과 값을 직접 바꿔 볼 수 있다.
 
 ## 8. 작업 이력
-1차 v2 전체 재작성(사용성·그래픽) → 2차 평면도 개선 → 3차 주방 깊이·냉장고장·키큰장·욕실 배치·소파/침대 디테일·테이블·서재안·화장대 → 4차 발코니 문 2곳(PVC, 모루/백사틴) → 5차 침실 TV 스탠드, 서재안 새로 → 6차 시트 동작, 소파 재제작, 주방 표준 모듈, 러그·협탁·커튼 → 7차 TV 스탠드를 화장대와 방문 사이로, 이 인계 문서 내장 → 8차 이름표 기본 꺼짐, 서재 A안 창 아래 장 → 9차 A안 책상·장 간섭 정리 → 10차 집 소개 영상 추가, 벽 전개도 제거, 메모를 '우리집 3D' 칸에 통합 → 11차 영상 품질 개편(후처리에 빛 번짐·초점 흐림·색보정·입자, 벽 물결 올리기 셰이더, 세로 화면 구도, 위치 지도, 마감재 장면, 영상 코드를 4개 파일로 분리) → 12차 영상의 서재는 A안만 → 18차 조명 조절을 도구의 '조명' 버튼 + 패널로, 롯데타워를 조금 가운데 · 가까이 → 17차 3인치 다운라이트 31개를 사용자가 표시한 자리에, 옷방 중앙등, 밝기·색온도 조절 → 16차 벽지 색을 사용자가 준 LX지인 견본 이미지(평균 RGB 233·229·222, 따뜻한 아이보리)에 맞춤(`01-textures.js` wallC 바탕 #ece6da, 얼룩 은은하게 + 약한 세로 결), **천장도 같은 벽지**(사용자 요청, `MAT.ceiling`), 실내 보조광 색을 따뜻하게(0xfff3e4) → 15차 벽지가 실제보다 어둡다는 지적으로 실내 주변광(`applyRig` 낮·실내 hemi 0.3 / env 0.6, 보조광 0.92, AO 0.82)과 벽지 바탕색(#f4f2ed)을 밝게 — 벽지 색은 견본 사진 없이 이름으로 짐작한 근사임 → 14차 거실 창을 벽 없이 전체 창으로, 전동 커튼(거실 2중 · 침실 겉지), 창밖 풍경을 현장 사진 기준으로 다시 그림, 영상 바로가기(?film=1), Vercel 공개 → 13차 가구 업체 실측 메모 반영(주방 상하부장·냉장고장·키큰장·신발장·앞 베란다 장 치수, 주방 베란다 장 추가, 인덕션을 후드 아래로, 식기세척기 위치 추정).
+1차 v2 전체 재작성(사용성·그래픽) → 2차 평면도 개선 → 3차 주방 깊이·냉장고장·키큰장·욕실 배치·소파/침대 디테일·테이블·서재안·화장대 → 4차 발코니 문 2곳(PVC, 모루/백사틴) → 5차 침실 TV 스탠드, 서재안 새로 → 6차 시트 동작, 소파 재제작, 주방 표준 모듈, 러그·협탁·커튼 → 7차 TV 스탠드를 화장대와 방문 사이로, 이 인계 문서 내장 → 8차 이름표 기본 꺼짐, 서재 A안 창 아래 장 → 9차 A안 책상·장 간섭 정리 → 10차 집 소개 영상 추가, 벽 전개도 제거, 메모를 '우리집 3D' 칸에 통합 → 11차 영상 품질 개편(후처리에 빛 번짐·초점 흐림·색보정·입자, 벽 물결 올리기 셰이더, 세로 화면 구도, 위치 지도, 마감재 장면, 영상 코드를 4개 파일로 분리) → 12차 영상의 서재는 A안만 → 19차 서재 E안(사용자 그림 + 무인양품 SUS 선반 실측 + 허먼밀러 의자)을 기본안 · 영상 서재로 → 18차 조명 조절을 도구의 '조명' 버튼 + 패널로, 롯데타워를 조금 가운데 · 가까이 → 17차 3인치 다운라이트 31개를 사용자가 표시한 자리에, 옷방 중앙등, 밝기·색온도 조절 → 16차 벽지 색을 사용자가 준 LX지인 견본 이미지(평균 RGB 233·229·222, 따뜻한 아이보리)에 맞춤(`01-textures.js` wallC 바탕 #ece6da, 얼룩 은은하게 + 약한 세로 결), **천장도 같은 벽지**(사용자 요청, `MAT.ceiling`), 실내 보조광 색을 따뜻하게(0xfff3e4) → 15차 벽지가 실제보다 어둡다는 지적으로 실내 주변광(`applyRig` 낮·실내 hemi 0.3 / env 0.6, 보조광 0.92, AO 0.82)과 벽지 바탕색(#f4f2ed)을 밝게 — 벽지 색은 견본 사진 없이 이름으로 짐작한 근사임 → 14차 거실 창을 벽 없이 전체 창으로, 전동 커튼(거실 2중 · 침실 겉지), 창밖 풍경을 현장 사진 기준으로 다시 그림, 영상 바로가기(?film=1), Vercel 공개 → 13차 가구 업체 실측 메모 반영(주방 상하부장·냉장고장·키큰장·신발장·앞 베란다 장 치수, 주방 베란다 장 추가, 인덕션을 후드 아래로, 식기세척기 위치 추정).
 
 ## 9. 남은 한계
 실제 휴대폰에서 성능 미검증(헤드리스 소프트웨어 렌더러로만 확인 — 소개 영상도 마찬가지, 영상의 빛 번짐·초점 흐림은 기기에 따라 무거울 수 있고 느리면 자동 화질이 한 단계 낮춤) · 소개 영상에 소리 없음 · 실시간 근사 조명(간접광 없음, 보조광은 벽을 조금 통과, 스탠드·무드등은 빛나 보이기만 함) · 가까운 얇은 부재의 음영 얼룩 · 텍스처는 캔버스로 그린 근사 · 모루 유리는 굴절 없이 골 반사만 · 거리 재기에 스냅 없음 · 욕실/발코니/세탁실은 참고 수준.
@@ -1351,6 +1352,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f3f2ef;font-family:-a
 .f-plant{fill:#7d9a6c;stroke:#4f6b40;stroke-width:1;vector-effect:non-scaling-stroke}
 .f-flamp{fill:#ffe6b8;stroke:#a8842c;stroke-width:1;vector-effect:non-scaling-stroke}
 .f-tvstand{fill:#fff;stroke:#6b7280;stroke-width:1;vector-effect:non-scaling-stroke}
+.f-sus{fill:#e6e8ea;stroke:#7d8288;stroke-width:1.2;vector-effect:non-scaling-stroke}
 .f-desk{fill:#e6d3ae;stroke:#8a7450;stroke-width:1.2;vector-effect:non-scaling-stroke}
 .f-chair{fill:#8c8d90;stroke:#55565a;stroke-width:1;vector-effect:non-scaling-stroke}
 .f-vanity{fill:#fff;stroke:#b4532a;stroke-width:1.4}
@@ -1540,7 +1542,7 @@ button{font:inherit;cursor:pointer;border:0;-webkit-appearance:none;appearance:n
   });
 
   // ---------- 배치 제안 (서재 배치안 · 화장대 위치) ----------
-  const propSel = { study: 'A', vanity: '1' }, propGroups = { study: {}, vanity: {} };
+  const propSel = { study: 'E', vanity: '1' }, propGroups = { study: {}, vanity: {} };
   function drawProp(kind, id, list) {
     const g = el('g', {}, gFurn); propGroups[kind][id] = g;
     list.forEach(f => {
@@ -3368,6 +3370,10 @@ window.HOUSE = (function () {
     desk: { name: '원목 책상 + 32인치 모니터', size: '높이 720 mm · 모니터 약 714 × 420 mm (가정)', finish: '오크 또는 월넛 상판 + 블랙 스틸 다리 (제안)', note: '서재 배치 제안. 상판 크기는 배치안 카드 참고. 데스크 매트·키보드·스탠드·화분은 분위기용 소품이에요.' },
     chair: { name: '의자 (제안)', size: '약 600 × 600 mm 자리 차지 (가정)', finish: '패브릭 + 5발 캐스터', note: '서재 배치 제안.' },
     shelf: { name: '오픈 책장 (제안)', size: '폭은 배치안마다 다름 · 깊이 320~350 · 높이 2000 mm (가정)', note: '서재 배치 제안. 책·소품은 분위기용.' },
+    deskE: { name: '책상 + 32인치 모니터 2대', size: '2000 × 800 mm · 높이 720 (높이 가정)', finish: '상판 · 다리 모양은 가정 (그림에 없음)', note: '서재 E안. 아래쪽 벽(주방 쪽)에 붙이고 둘이 나란히 앉아요 (1인당 100). 키보드 · 매트는 분위기용.' },
+    susS: { name: '스테인리스 SUS선반 세트 · 와이드 · S', brand: '무인양품', size: '860 × 410 × 830 mm (선반 3단)', finish: '스테인리스', note: '서재 E안 · 창 아래 2개 (왼쪽 벽에서 2cm, 합 172). 창턱(112)보다 29 낮아요. 선반 위 책 · 상자 · 화분은 분위기용이고 중간 선반 높이는 사진 비율 근사.' },
+    susL: { name: '스테인리스 SUS선반 세트 · 와이드 · L', brand: '무인양품', size: '860 × 410 × 1755 mm (선반 5단)', finish: '스테인리스', note: '서재 E안 · 문 옆 벽 (위쪽 벽에서 2cm). 선반 위 책 · 상자는 분위기용이고 선반 높이는 사진 비율 근사.', warn: '화장대 ③(서재) 자리와 겹쳐요.' },
+    hmChair: { name: '의자', brand: '허먼밀러', size: '약 680 × 680 mm 자리 차지 (가정)', finish: '그래파이트 메시 (가정)', note: '서재 E안 · 2개. 모델을 몰라서 메시 업무용 의자 모양으로 그렸어요.' },
     sideboard: { name: '낮은 수납장 (제안)', size: '높이 780 mm · 깊이 380~420 (A안 창 아래 장은 2150 × 320 × 1100) (가정)', note: '서재 배치 제안. 프린터·서류·멀티탭 정리용.' },
     wshelf: { name: '벽 선반 + 간접조명 (제안)', size: '깊이 220 · 바닥에서 1500 mm (가정)', note: '선반 아래 LED 간접조명. 책·화분·액자는 분위기용 소품.' },
     curtainL: { name: '거실 전동 커튼', size: '레일 약 351 cm · 속커튼(내지) + 겉커튼(겉지) 2중', finish: '속커튼 화이트 쉬어 · 겉커튼 웜 그레이 (색 가정)', note: '전동 레일. 보기 옵션의 "전동 커튼"에서 열림 / 속커튼만 / 모두 닫힘을 바꿔 볼 수 있어요. 색 · 주름 · 레일 위치 · 모터 자리는 가정.' },
@@ -3433,7 +3439,7 @@ window.HOUSE = (function () {
   // ---------- 배치 제안 (버튼으로 전환) ---------- face: 가구 앞면(사람이 앉는 쪽) 방향
   const at = (x, y, d) => r(x - d, y - d, x + d, y + d);
   const desk = (id, poly, face, o) => Object.assign({ id, pid: 'desk', type: 'desk2', poly, h: 72, face, label: '책상' }, o);
-  const chair = (id, p, face, tone) => ({ id, pid: 'chair', type: 'chair', at: p, face, tone, poly: at(p[0], p[1], 28), h: 95 });
+  const chair = (id, p, face, tone) => ({ id, pid: tone === 'hm' ? 'hmChair' : 'chair', type: 'chair', at: p, face, tone, poly: at(p[0], p[1], 28), h: tone === 'hm' ? 110 : 95 });
   const bookcase = (id, poly, face, wood) => ({ id, pid: 'shelf', type: 'bookcase', poly, h: 200, face, wood, label: '책장' });
   const sideboard = (id, poly, face, o) => Object.assign({ id, pid: 'sideboard', type: 'sideboard', poly, h: 78, face, label: '수납장' }, o);
   const wshelf = (id, poly, face, wood) => ({ id, pid: 'wshelf', type: 'wshelf', poly, h0: 150, h: 178, face, wood, flat: true });
@@ -3441,6 +3447,8 @@ window.HOUSE = (function () {
   const frame = (id, poly, face) => ({ id, pid: 'decor', type: 'frame', poly, h0: 118, h: 172, face, flat: true });
   const flamp = (id, p) => ({ id, pid: 'decor', type: 'flamp', at: p, poly: at(p[0], p[1], 16), h: 150 });
   const plant = (id, p) => ({ id, pid: 'decor', type: 'plant', at: p, poly: at(p[0], p[1], 16), h: 95 });
+  // 무인양품 스테인리스 SUS선반 세트 와이드 (사용자 확인 실측): S = 860 × 410 × 830 (선반 3단) · L = 860 × 410 × 1755 (선반 5단)
+  const sus = (id, poly, face, size, noLabel) => ({ id, pid: size === 'L' ? 'susL' : 'susS', type: 'sus', size, poly, h: size === 'L' ? 175.5 : 83, n: size === 'L' ? 5 : 3, face, label: '무인양품 선반 ' + size, noLabel });
   const studyPlans = [
     { id: 'A', name: 'A 우드 스튜디오', title: 'A안 · 우드 스튜디오', summary: '위쪽 벽에 240cm 오크 일체형 상판. 둘이 나란히 앉고, 위에는 간접조명 벽 선반. 창 아래는 창턱 바로 밑까지 벽을 꽉 채운 장.',
       pros: ['한 사람당 120cm (표준 책상 폭), 모니터 사이에 공용 스탠드·서랍을 둬요', '창이 옆이라 화면 반사·역광이 적어요', '벽 선반 아래 간접조명 + 러그로 방 가운데가 아늑하게 비어요', '본체·멀티탭은 상판 아래 케이블 트레이와 가운데 서랍 옆에 정리', '창 아래 장(215)으로 수납이 늘고 창턱이 넓은 선반처럼 이어져요', '책상과 창 아래 장 사이를 54cm 띄워 장 문을 끝까지 열 수 있고 창가로 드나들기 편해요'],
@@ -3468,6 +3476,14 @@ window.HOUSE = (function () {
       dims: ['테이블 끝 ~ 아래쪽 벽 통로 65', '창 쪽 의자 뒤 여유 약 31 (91 − 60)', '문 쪽 의자 뒤 ~ 책장 약 57', '문 열림 궤적과 간섭 없음 · 책장 ~ 문틀 15'],
       items: [rug('sD-r', r(700, 6, 950, 176), 'gray'), desk('sD-d', r(750, 0, 890, 150), 'E', { wood: 'walnut', double: true, seats: [0], plant: -58 }), chair('sD-c1', [718, 75], 'E', 'gray'), chair('sD-c2', [922, 75], 'W', 'gray'),
         bookcase('sD-b', r(598, 2, 633, 122), 'E', 'walnut'), flamp('sD-l', [958, 196]), plant('sD-p', [700, 196]), frame('sD-f', r(770, 213, 900, 215), 'N')] },
+    // E안 (19차, 사용자가 직접 그린 배치 + 무인양품 SUS 선반 실측). 그림은 창 벽이 위, 문 쪽 벽이 아래
+    //   책상 200 × 80: 아래쪽 벽(주방 쪽)에 붙임, 문 쪽 벽에서 100 (문 열림 85 + 15) / 창 아래 와이드 S 2개(왼쪽 벽에서 2) / 문 옆 벽에 와이드 L / 허먼밀러 의자 2개
+    { id: 'E', name: 'E 무인양품 선반', title: 'E안 · 무인양품 SUS 선반 + 허먼밀러 (직접 그린 배치)', summary: '아래쪽 벽(주방 쪽)에 200 × 80 책상을 두고 둘이 나란히. 창 아래 무인양품 SUS 선반 와이드 S 2개, 문 옆 벽에 와이드 L.',
+      pros: ['책상 깊이 80이라 32인치 모니터를 눈에서 충분히 멀리 둘 수 있어요', '창이 옆이라 화면 반사 · 역광이 적어요', '문 열림(85)에서 15를 더 띄워 문이 책상에 닿지 않아요', '창 아래 선반(높이 83)이 창턱(112)보다 29 낮아 창을 가리지 않아요', '무인양품 SUS 선반이라 칸 높이를 바꾸거나 나중에 늘리기 쉬워요'],
+      cons: ['한 사람당 폭 100 (32인치 모니터 71 + 양옆 약 15)', '책상 끝 ~ 창 아래 선반 사이가 42라 선반 아래 칸을 꺼낼 때 좁아요', '의자 뒤 ~ 위쪽 벽 통로가 약 67', '화장대 ③(서재) 자리와 와이드 L이 겹쳐요'],
+      dims: ['책상 200 × 80 (상판 · 다리 모양과 높이 72는 가정)', '문 쪽 벽 ~ 책상 100 (문 열림 85 + 15) · 열린 문짝 끝 ~ 책상 24', '책상 ~ 창 벽 83', '창 아래 와이드 S 86 × 41 × 83 두 개 (왼쪽 벽에서 2, 합 172)', '문 옆 벽 와이드 L 86 × 41 × 175.5 (위쪽 벽에서 2) · 와이드 L ~ 문틀 약 43', '책상 끝 ~ 창 아래 선반 42', '의자 중심 ~ 책상 38 · 의자 뒤 ~ 위쪽 벽 약 67'],
+      items: [desk('sE-d', r(698, 135, 898, 215), 'N', { wood: 'oak', seats: [-50, 50], pid: 'deskE', label: '책상 200×80' }), chair('sE-c1', [748, 97], 'S', 'hm'), chair('sE-c2', [848, 97], 'S', 'hm'),
+        sus('sE-s1', r(940, 2, 981, 88), 'W', 'S'), sus('sE-s2', r(940, 88, 981, 174), 'W', 'S', true), sus('sE-l', r(598, 2, 639, 88), 'E', 'L')] },
   ];
   const vanity = (id, poly, face) => ({ id, pid: 'vanity', type: 'vanity', poly, h: 135, face, label: '화장대' });
   // 이동식 TV 스탠드 (50인치)는 화장대 후보를 따라감. rot: 앞면 방향 (0 = 아래쪽 = 침대 쪽)
@@ -3485,7 +3501,7 @@ window.HOUSE = (function () {
       item: vanity('v2', r(250, 365, 345, 405), 'S'), tv: tvs('tv2', 188, 391) },
     { id: '3', name: '③ 서재', title: '③ 서재 문 옆 벽', summary: '서재 왼쪽 벽, 문 위쪽. 침실을 비우고 싶을 때.',
       pros: ['침실에 가구가 줄어요', '자는 사람을 깨우지 않고 준비할 수 있어요'],
-      cons: ['서재 배치 A·C·D안의 책장 자리와 겹쳐요 (B안과는 같이 가능)', '창이 방 반대편이라 자연광이 약해요', '옷방·욕실과 동선이 멀어요'],
+      cons: ['서재 배치 A·C·D안의 책장, E안의 와이드 L 자리와 겹쳐요 (B안과는 같이 가능)', '창이 방 반대편이라 자연광이 약해요', '옷방·욕실과 동선이 멀어요'],
       dims: ['화장대 ~ 문틀 22', '화장대 앞 여유: 서재 배치안에 따라 60~290', 'TV 스탠드: 침실 위쪽 벽 앞, 침대 가운데 맞춤 · 문 열림 궤적까지 18 여유', 'TV 받침 ~ 침대 발치 통로 83'],
       item: vanity('v3', r(598, 20, 638, 115), 'E'), tv: tvs('tv3', 280, 391) },
   ];
@@ -3554,6 +3570,12 @@ window.HOUSE = (function () {
       '메인 카운터 왼쪽 끝 뒤 가벽 (두께 4cm).',
       '옷방 시점은 사진 자리가 지금 장 자리라 방문 바로 안쪽으로 옮겼어요.',
       '둘러보기 눈높이는 사진 높이 (147~158), 바닥을 탭해 이동할 때도 그대로 유지돼요.',
+    ] },
+    { title: '서재 E안 (19차)', kind: 'new', items: [
+      '직접 그려 주신 배치로 서재 E안을 만들고 기본안으로 정했어요: 아래쪽 벽(주방 쪽)에 책상 200 × 80, 창 아래 무인양품 SUS 선반 와이드 S 2개, 문 옆 벽에 와이드 L, 허먼밀러 의자 2개. 서재 배치안 버튼에서 A~D안과 바꿔 볼 수 있어요.',
+      '선반 치수는 알려 주신 실측(와이드 S 860 × 410 × 830, 와이드 L 860 × 410 × 1755). 중간 선반 높이는 제품 사진 비율로 근사했어요.',
+      '책상 상판 · 다리 모양과 높이(72), 의자 모델(메시 업무용 의자로 그림), 의자 위치(책상에서 38), 선반 위 소품은 가정이에요.',
+      '소개 영상의 서재 장면도 E안으로 바꿨어요.',
     ] },
     { title: '조명 (17차)', kind: 'new', items: [
       '3인치 다운라이트 31개를 평면 캡처에 표시해 주신 자리에 넣었어요: 거실 10 · 서재 8 · 주방 7 · 복도 1 · 침실 3 · 욕실 2. 표시를 좌표로 옮긴 것이라 ±10cm쯤 오차가 있고, 줄과 간격은 가지런히 맞췄어요.',
@@ -4857,6 +4879,8 @@ Object.assign(MATX, {
   leafGreen: M(0x5f7d4f, { roughness: 0.7 }), pot: M(0xe8e2d6, { roughness: 0.8 }), soil: M(0x4a3a2c, { roughness: 1 }),
   shade: M(0xfff1d6, { roughness: 0.9, emissive: 0xffd9a0, emissiveIntensity: 0.9 }),
   led: new THREE.MeshBasicMaterial({ color: 0xffe2b0 }), mat: M(0x4b4d50, { roughness: 0.95 }), paper: M(0xf3efe6, { roughness: 0.9 }),
+  mesh: M(0x34363a, { roughness: 0.9, bumpMap: TEX.weave, bumpScale: 0.003, envMapIntensity: 0.35 }),
+  pp: M(0xf2f2ef, { roughness: 0.55, transparent: true, opacity: 0.88, envMapIntensity: 0.6 }),
   books: [0x9c4a3c, 0x3f5568, 0xd9c9a8, 0x6f7f62, 0x2e3238, 0xc8a15a, 0xe9e4da, 0x7a5a48].map(c => M(c, { roughness: 0.85, envMapIntensity: 0.3 })),
   art: [0xc9a27e, 0x8ea3a0, 0xd8b8a0].map(c => M(c, { roughness: 0.9 })),
 });
@@ -4917,15 +4941,40 @@ const BUILD_F = {
     if (f.plant != null) putPlant(b, CM(f.plant), 0.72, f.double ? D / 2 : 0.18, 0.75);
   },
   chair(f, b) {                                                      // 패브릭 의자 + 5발 캐스터 (모양 가정). 앞 = +z
-    const fab = f.tone === 'beige' ? MATX.fabBeige : f.tone === 'gray' ? MATX.fabGray : MAT.bedBase, fr = f.tone === 'beige' ? MAT.white : MAT.black;
+    const fab = f.tone === 'beige' ? MATX.fabBeige : f.tone === 'gray' ? MATX.fabGray : f.tone === 'hm' ? MATX.mesh : MAT.bedBase, fr = f.tone === 'beige' ? MAT.white : MAT.black;
     for (let i = 0; i < 5; i++) { const g = new THREE.BoxGeometry(0.04, 0.025, 0.3); g.translate(0, 0.065, 0.15); g.rotateY(i * Math.PI * 2 / 5); b.geo(fr, g); const c = new THREE.CylinderGeometry(0.028, 0.028, 0.03, 12); c.rotateZ(Math.PI / 2); c.translate(0, 0.028, 0.28); c.rotateY(i * Math.PI * 2 / 5); b.geo(MAT.black, c); }
     b.cyl(MAT.steelBrushed, 0.022, 0.028, 0.34, 0, 0.24, 0, 'y');
     b.box(fr, -0.2, 0.2, 0.4, 0.425, -0.18, 0.2, { r: 0.01 });
     b.box(fab, -0.24, 0.24, 0.42, 0.5, -0.22, 0.25, { r: 0.038, seg: 3 });
-    const bk = new THREE.RoundedBoxGeometry(0.45, 0.5, 0.07, 3, 0.034); worldUV(bk); bk.rotateX(0.14); bk.translate(0, 0.77, -0.25); b.geo(fab, bk, { uv: false });
+    const hm = f.tone === 'hm', bh = hm ? 0.62 : 0.5, by = hm ? 0.83 : 0.77;                               // 허먼밀러: 등받이가 높은 메시 의자 (모양 가정)
+    const bk = new THREE.RoundedBoxGeometry(0.45, bh, hm ? 0.04 : 0.07, 3, hm ? 0.018 : 0.034); worldUV(bk); bk.rotateX(0.14); bk.translate(0, by, -0.25); b.geo(fab, bk, { uv: false });
+    if (hm) { const lb = new THREE.RoundedBoxGeometry(0.4, 0.06, 0.03, 2, 0.012); worldUV(lb); lb.rotateX(0.14); lb.translate(0, 0.66, -0.235); b.geo(MAT.black, lb, { uv: false }); }
     const sh = new THREE.RoundedBoxGeometry(0.4, 0.44, 0.02, 2, 0.009); worldUV(sh); sh.rotateX(0.14); sh.translate(0, 0.765, -0.292); b.geo(fr, sh, { uv: false });
     b.box(fr, -0.03, 0.03, 0.42, 0.6, -0.3, -0.26);
     [-1, 1].forEach(sg => { b.box(fr, sg * 0.27 - 0.012, sg * 0.27 + 0.012, 0.44, 0.66, -0.02, 0.01); b.box(fr, sg * 0.27 - 0.03, sg * 0.27 + 0.03, 0.655, 0.68, -0.12, 0.13, { r: 0.01 }); });
+  },
+  sus(f, b, W, D) {                                                  // 무인양품 스테인리스 SUS선반 (와이드): 기둥 4 + 옆 사다리 + 뒤 X자 + 선반. 선반 높이는 사진 비율 근사
+    const h = CM(f.h), L = -W / 2, R = W / 2, n = f.n, pr = 0.0095, px = [L + 0.012, R - 0.012], pz = [0.012, D - 0.012];
+    const ys = f.size === 'L' ? [0.07, 0.43, 0.8, 1.17, h] : [0.07, 0.42, h];
+    px.forEach(x => pz.forEach(z => { b.cyl(MAT.chrome, pr, pr, h - 0.012, x, 0.012 + (h - 0.012) / 2, z, 'y', { seg: 12 }); b.cyl(MAT.steelBrushed, 0.017, 0.02, 0.012, x, 0.006, z, 'y', { seg: 14, cast: false }); }));
+    px.forEach(x => { for (let y = 0.15; y < h - 0.06; y += 0.165) b.cyl(MAT.chrome, 0.004, 0.004, D - 0.024, x, y, D / 2, 'z', { seg: 8, cast: false }); });     // 옆 사다리
+    const xbar = (x0, y0, x1, y1) => { const len = Math.hypot(x1 - x0, y1 - y0), g = new THREE.CylinderGeometry(0.0028, 0.0028, len, 6); g.rotateZ(-Math.atan2(x1 - x0, y1 - y0)); g.translate((x0 + x1) / 2, (y0 + y1) / 2, 0.006); b.geo(MAT.chrome, g, { cast: false }); };
+    for (let i = 0; i < ys.length - 1; i++) { const a = ys[i] + 0.02, c = ys[i + 1] - 0.03; xbar(L + 0.02, a, R - 0.02, c); xbar(L + 0.02, c, R - 0.02, a); }           // 뒤 X자 보강
+    ys.forEach(y => {                                                                                                      // 선반: 얇은 판 + 앞뒤 · 옆 접은 테두리
+      b.box(MAT.steelBrushed, L + 0.02, R - 0.02, y - 0.004, y, 0.006, D - 0.006, { cast: true });
+      [[0.006, 0.009], [D - 0.009, D - 0.006]].forEach(([z0, z1]) => b.box(MAT.steelBrushed, L + 0.02, R - 0.02, y - 0.028, y, z0, z1, { cast: false }));
+      [L + 0.02, R - 0.023].forEach(x => b.box(MAT.steelBrushed, x, x + 0.003, y - 0.028, y, 0.009, D - 0.009, { cast: false }));
+    });
+    // 분위기용 소품: 반투명 PP 상자 · 책 · 화분 (선반마다 조금씩)
+    ys.slice(0, -1).forEach((y, i) => {
+      const gap = ys[i + 1] - y - 0.04, k = (i + (f.size === 'L' ? 0 : 1) + (f.noLabel ? 2 : 0)) % 3;
+      if (k === 0) { const bw = (W - 0.08) / 2; [0, 1].forEach(j => b.box(MATX.pp, L + 0.03 + j * (bw + 0.02), L + 0.03 + j * (bw + 0.02) + bw, y, y + Math.min(gap, 0.24), 0.04, D - 0.03, { r: 0.008 })); }
+      else if (k === 1 && gap > 0.25) putBooks(b, L + 0.04, L + W * 0.62, y, 0.03, D - 0.03);
+      else b.box(MATX.pp, L + 0.04, L + 0.42, y, y + Math.min(gap, 0.18), 0.05, D - 0.04, { r: 0.008 });
+    });
+    if (f.size === 'S' && !f.noLabel) { putPlant(b, L + 0.2, h, D / 2, 0.8); putBooks(b, L + 0.45, R - 0.08, h, 0.04, D - 0.06); }
+    else if (f.size === 'S') { putLamp(b, R - 0.2, h, D / 2); b.box(MATX.pp, L + 0.06, L + 0.46, h, h + 0.12, 0.06, D - 0.05, { r: 0.008 }); }
+    else { putPlant(b, R - 0.2, h, D / 2, 0.7); }
   },
   bookcase(f, b, W, D) {                                             // 원목 오픈 책장 + 책·소품
     const wood = WOOD(f.wood), h = CM(f.h), n = 5, L = -W / 2, R = W / 2, cols = W > 1.05 ? 2 : 1;
@@ -5131,7 +5180,7 @@ curtainApply();
 
 // ---------- 배치 제안: 서재 배치안 · 화장대 위치 (버튼으로 전환) ----------
 const propG = new THREE.Group(); furn.add(propG);
-const proposals = { study: { cur: 'A', groups: {} }, vanity: { cur: '1', groups: {} } };
+const proposals = { study: { cur: 'E', groups: {} }, vanity: { cur: '1', groups: {} } };      // 서재 기본 = E안 (19차, 사용자가 그린 배치)
 const propItems = [];
 H.studyPlans.forEach(p => { const g = new THREE.Group(); propG.add(g); proposals.study.groups[p.id] = g; p.items.forEach(it => { buildFaced(it, g); propItems.push(it); }); });
 H.vanitySpots.forEach(p => { const g = new THREE.Group(); propG.add(g); proposals.vanity.groups[p.id] = g; buildFaced(p.item, g); propItems.push(p.item); buildFaced(p.tv, g); propItems.push(p.tv); });
@@ -6498,7 +6547,7 @@ const CH = {
   entry: { id: 'entry', no: '01', name: '현관', en: 'ENTRANCE', desc: '유리 중문과 천장까지 닿는 신발장' },
   living: { id: 'living', no: '02', name: '거실', en: 'LIVING ROOM', kind: 'real', desc: '확장 발코니까지 이어지는 전면창, 리클라이너 소파와 77인치 TV' },
   kitchen: { id: 'kitchen', no: '03', name: '주방', en: 'KITCHEN · DINING', kind: 'calc', desc: '냉장고 깊이에 맞춘 상·하부장과 맞은편 키큰장' },
-  study: { id: 'study', no: '04', name: '서재', en: 'STUDY', kind: 'real', desc: '둘이 나란히 앉는 우드 스튜디오 (A안)' },
+  study: { id: 'study', no: '04', name: '서재', en: 'STUDY', kind: 'real', desc: '무인양품 SUS 선반과 둘이 앉는 200cm 책상' },
   closet: { id: 'closet', no: '05', name: '옷방', en: 'DRESSING ROOM', kind: 'real', desc: 'ㄱ자 시스템장과 스타일러 자리' },
   bed: { id: 'bed', no: '06', name: '침실', en: 'BEDROOM', kind: 'real', desc: '모션베드와 화장대, 저녁의 침실' },
 };
@@ -6528,10 +6577,11 @@ const camKitchen = fTrack([
   [8.5, 628, 346, 148, 850, 395, 118, 1],
 ], true, true);
 const camStudy = fTrack([
-  [0.0, 546, 181, 154, 700, 140, 122, 1],
-  [2.6, 616, 160, 154, 840, 82, 98, 1.06],
-  [5.6, 630, 142, 152, 868, 92, 94, 1.06],
-  [8.5, 646, 128, 152, 905, 104, 96, 1.06],
+  [0.0, 606, 180, 154, 640, 30, 124, 1],
+  [2.4, 626, 166, 154, 628, 40, 118, 1],
+  [4.6, 640, 150, 154, 975, 80, 82, 1.06],
+  [6.6, 660, 96, 152, 880, 182, 84, 1.06],
+  [8.5, 676, 46, 152, 850, 190, 86, 1.06],
 ], true, true);
 const camCloset = fTrack([
   [0.0, 646, 440, 152, 720, 600, 120, 1],
@@ -6614,15 +6664,16 @@ const SCENES = [
     },
     cues: [[0.6, s => (s.lt = lowerThird(CH.kitchen))]],
     update(tl) { fCamWalk(camKitchen(tl)); } },
-  // ---- 04 서재: A안만 보여 줌 (사용자 결정. 영상 내내 A안으로 고정 — filmSetup) ----
+  // ---- 04 서재: E안 (사용자가 그린 배치, 19차. 영상 내내 E안으로 고정 — filmSetup) ----
   { id: 'study', ch: CH.study, dur: 8.5, inside: true, night: false, fx: 'day',
     enter() {
       filmDoors(F_OPEN);
-      const it = id => H.studyPlans[0].items.find(q => q.id === id), box = id => bboxOf(it(id).poly);
-      const d = box('sA-d'), w = box('sA-w'), sb = box('sA-s');
-      callout([(d[0] + d[1]) / 2, d[3], it('sA-d').h + 2], 2.3, 4.7, '원목 책상 + 32인치 모니터 2대', `상판 ${d[1] - d[0]} × ${d[3] - d[2]} · 1인당 ${(d[1] - d[0]) / 2}`, { up: false, rise: 44 });
-      callout([w[1] - 34, w[3], it('sA-w').h0 + 4], 3.8, 6.0, '벽 선반 + 간접조명', '책상 위 · 바닥에서 150', { rise: 34 });
-      callout([sb[0], (sb[2] + sb[3]) / 2, it('sA-s').h + 2], 5.9, 8.0, '창 아래 장', `폭 ${sb[3] - sb[2]} × 깊이 ${sb[1] - sb[0]} × 높이 ${it('sA-s').h}`, { rise: 40 });
+      const it = id => H.studyPlans.find(p => p.id === 'E').items.find(q => q.id === id), box = id => bboxOf(it(id).poly);
+      const d = box('sE-d'), sl = box('sE-l'), s1 = box('sE-s1'), s2 = box('sE-s2');
+      callout([sl[1], (sl[2] + sl[3]) / 2, 160], 0.8, 3.2, '무인양품 SUS 선반 와이드 L', '860 × 410 × 1755 · 문 옆 벽', { side: 'r', rise: 30 });
+      callout([s1[0], s2[2], 80], 3.7, 5.8, '무인양품 SUS 선반 와이드 S × 2', '창 아래 · 높이 83 (창턱 112)', { rise: 44 });
+      callout([(d[0] + d[1]) / 2, (d[2] + d[3]) / 2, 74], 5.8, 7.8, '책상 + 32인치 모니터 2대', `${d[1] - d[0]} × ${d[3] - d[2]} · 1인당 ${(d[1] - d[0]) / 2}`, { up: false, rise: 30 });
+      callout([798, 97, 100], 6.8, 8.4, '허먼밀러 의자 × 2', '메시 업무용 의자 (모델 미정)', { rise: 56 });
     },
     cues: [[0.6, s => (s.lt = lowerThird(CH.study))]],
     update(tl) { fCamWalk(camStudy(tl)); } },
@@ -6695,7 +6746,7 @@ function filmSetup() {            // 가림막이 화면을 다 덮은 뒤 한 �
   film.ready = true;
   state.wallPref = 'full'; furn.visible = true; dimG.visible = false;
   curtainSet('open', true);                                             // 영상에서는 커튼을 열어 둠
-  if (proposals.study.cur !== 'A') setProposal('study', 'A');          // 영상에서 서재는 A안만 (끝나면 보던 안으로 되돌림)
+  if (proposals.study.cur !== 'E') setProposal('study', 'E');          // 영상에서 서재는 E안 (사용자가 그린 배치, 19차). 끝나면 보던 안으로 되돌림
   camera.clearViewOffset(); viewOffY = 0; film.offKey = '';
 }
 function filmStep(now) {

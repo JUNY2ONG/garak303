@@ -309,6 +309,8 @@ Object.assign(MATX, {
   leafGreen: M(0x5f7d4f, { roughness: 0.7 }), pot: M(0xe8e2d6, { roughness: 0.8 }), soil: M(0x4a3a2c, { roughness: 1 }),
   shade: M(0xfff1d6, { roughness: 0.9, emissive: 0xffd9a0, emissiveIntensity: 0.9 }),
   led: new THREE.MeshBasicMaterial({ color: 0xffe2b0 }), mat: M(0x4b4d50, { roughness: 0.95 }), paper: M(0xf3efe6, { roughness: 0.9 }),
+  mesh: M(0x34363a, { roughness: 0.9, bumpMap: TEX.weave, bumpScale: 0.003, envMapIntensity: 0.35 }),
+  pp: M(0xf2f2ef, { roughness: 0.55, transparent: true, opacity: 0.88, envMapIntensity: 0.6 }),
   books: [0x9c4a3c, 0x3f5568, 0xd9c9a8, 0x6f7f62, 0x2e3238, 0xc8a15a, 0xe9e4da, 0x7a5a48].map(c => M(c, { roughness: 0.85, envMapIntensity: 0.3 })),
   art: [0xc9a27e, 0x8ea3a0, 0xd8b8a0].map(c => M(c, { roughness: 0.9 })),
 });
@@ -369,15 +371,40 @@ const BUILD_F = {
     if (f.plant != null) putPlant(b, CM(f.plant), 0.72, f.double ? D / 2 : 0.18, 0.75);
   },
   chair(f, b) {                                                      // 패브릭 의자 + 5발 캐스터 (모양 가정). 앞 = +z
-    const fab = f.tone === 'beige' ? MATX.fabBeige : f.tone === 'gray' ? MATX.fabGray : MAT.bedBase, fr = f.tone === 'beige' ? MAT.white : MAT.black;
+    const fab = f.tone === 'beige' ? MATX.fabBeige : f.tone === 'gray' ? MATX.fabGray : f.tone === 'hm' ? MATX.mesh : MAT.bedBase, fr = f.tone === 'beige' ? MAT.white : MAT.black;
     for (let i = 0; i < 5; i++) { const g = new THREE.BoxGeometry(0.04, 0.025, 0.3); g.translate(0, 0.065, 0.15); g.rotateY(i * Math.PI * 2 / 5); b.geo(fr, g); const c = new THREE.CylinderGeometry(0.028, 0.028, 0.03, 12); c.rotateZ(Math.PI / 2); c.translate(0, 0.028, 0.28); c.rotateY(i * Math.PI * 2 / 5); b.geo(MAT.black, c); }
     b.cyl(MAT.steelBrushed, 0.022, 0.028, 0.34, 0, 0.24, 0, 'y');
     b.box(fr, -0.2, 0.2, 0.4, 0.425, -0.18, 0.2, { r: 0.01 });
     b.box(fab, -0.24, 0.24, 0.42, 0.5, -0.22, 0.25, { r: 0.038, seg: 3 });
-    const bk = new THREE.RoundedBoxGeometry(0.45, 0.5, 0.07, 3, 0.034); worldUV(bk); bk.rotateX(0.14); bk.translate(0, 0.77, -0.25); b.geo(fab, bk, { uv: false });
+    const hm = f.tone === 'hm', bh = hm ? 0.62 : 0.5, by = hm ? 0.83 : 0.77;                               // 허먼밀러: 등받이가 높은 메시 의자 (모양 가정)
+    const bk = new THREE.RoundedBoxGeometry(0.45, bh, hm ? 0.04 : 0.07, 3, hm ? 0.018 : 0.034); worldUV(bk); bk.rotateX(0.14); bk.translate(0, by, -0.25); b.geo(fab, bk, { uv: false });
+    if (hm) { const lb = new THREE.RoundedBoxGeometry(0.4, 0.06, 0.03, 2, 0.012); worldUV(lb); lb.rotateX(0.14); lb.translate(0, 0.66, -0.235); b.geo(MAT.black, lb, { uv: false }); }
     const sh = new THREE.RoundedBoxGeometry(0.4, 0.44, 0.02, 2, 0.009); worldUV(sh); sh.rotateX(0.14); sh.translate(0, 0.765, -0.292); b.geo(fr, sh, { uv: false });
     b.box(fr, -0.03, 0.03, 0.42, 0.6, -0.3, -0.26);
     [-1, 1].forEach(sg => { b.box(fr, sg * 0.27 - 0.012, sg * 0.27 + 0.012, 0.44, 0.66, -0.02, 0.01); b.box(fr, sg * 0.27 - 0.03, sg * 0.27 + 0.03, 0.655, 0.68, -0.12, 0.13, { r: 0.01 }); });
+  },
+  sus(f, b, W, D) {                                                  // 무인양품 스테인리스 SUS선반 (와이드): 기둥 4 + 옆 사다리 + 뒤 X자 + 선반. 선반 높이는 사진 비율 근사
+    const h = CM(f.h), L = -W / 2, R = W / 2, n = f.n, pr = 0.0095, px = [L + 0.012, R - 0.012], pz = [0.012, D - 0.012];
+    const ys = f.size === 'L' ? [0.07, 0.43, 0.8, 1.17, h] : [0.07, 0.42, h];
+    px.forEach(x => pz.forEach(z => { b.cyl(MAT.chrome, pr, pr, h - 0.012, x, 0.012 + (h - 0.012) / 2, z, 'y', { seg: 12 }); b.cyl(MAT.steelBrushed, 0.017, 0.02, 0.012, x, 0.006, z, 'y', { seg: 14, cast: false }); }));
+    px.forEach(x => { for (let y = 0.15; y < h - 0.06; y += 0.165) b.cyl(MAT.chrome, 0.004, 0.004, D - 0.024, x, y, D / 2, 'z', { seg: 8, cast: false }); });     // 옆 사다리
+    const xbar = (x0, y0, x1, y1) => { const len = Math.hypot(x1 - x0, y1 - y0), g = new THREE.CylinderGeometry(0.0028, 0.0028, len, 6); g.rotateZ(-Math.atan2(x1 - x0, y1 - y0)); g.translate((x0 + x1) / 2, (y0 + y1) / 2, 0.006); b.geo(MAT.chrome, g, { cast: false }); };
+    for (let i = 0; i < ys.length - 1; i++) { const a = ys[i] + 0.02, c = ys[i + 1] - 0.03; xbar(L + 0.02, a, R - 0.02, c); xbar(L + 0.02, c, R - 0.02, a); }           // 뒤 X자 보강
+    ys.forEach(y => {                                                                                                      // 선반: 얇은 판 + 앞뒤 · 옆 접은 테두리
+      b.box(MAT.steelBrushed, L + 0.02, R - 0.02, y - 0.004, y, 0.006, D - 0.006, { cast: true });
+      [[0.006, 0.009], [D - 0.009, D - 0.006]].forEach(([z0, z1]) => b.box(MAT.steelBrushed, L + 0.02, R - 0.02, y - 0.028, y, z0, z1, { cast: false }));
+      [L + 0.02, R - 0.023].forEach(x => b.box(MAT.steelBrushed, x, x + 0.003, y - 0.028, y, 0.009, D - 0.009, { cast: false }));
+    });
+    // 분위기용 소품: 반투명 PP 상자 · 책 · 화분 (선반마다 조금씩)
+    ys.slice(0, -1).forEach((y, i) => {
+      const gap = ys[i + 1] - y - 0.04, k = (i + (f.size === 'L' ? 0 : 1) + (f.noLabel ? 2 : 0)) % 3;
+      if (k === 0) { const bw = (W - 0.08) / 2; [0, 1].forEach(j => b.box(MATX.pp, L + 0.03 + j * (bw + 0.02), L + 0.03 + j * (bw + 0.02) + bw, y, y + Math.min(gap, 0.24), 0.04, D - 0.03, { r: 0.008 })); }
+      else if (k === 1 && gap > 0.25) putBooks(b, L + 0.04, L + W * 0.62, y, 0.03, D - 0.03);
+      else b.box(MATX.pp, L + 0.04, L + 0.42, y, y + Math.min(gap, 0.18), 0.05, D - 0.04, { r: 0.008 });
+    });
+    if (f.size === 'S' && !f.noLabel) { putPlant(b, L + 0.2, h, D / 2, 0.8); putBooks(b, L + 0.45, R - 0.08, h, 0.04, D - 0.06); }
+    else if (f.size === 'S') { putLamp(b, R - 0.2, h, D / 2); b.box(MATX.pp, L + 0.06, L + 0.46, h, h + 0.12, 0.06, D - 0.05, { r: 0.008 }); }
+    else { putPlant(b, R - 0.2, h, D / 2, 0.7); }
   },
   bookcase(f, b, W, D) {                                             // 원목 오픈 책장 + 책·소품
     const wood = WOOD(f.wood), h = CM(f.h), n = 5, L = -W / 2, R = W / 2, cols = W > 1.05 ? 2 : 1;
@@ -583,7 +610,7 @@ curtainApply();
 
 // ---------- 배치 제안: 서재 배치안 · 화장대 위치 (버튼으로 전환) ----------
 const propG = new THREE.Group(); furn.add(propG);
-const proposals = { study: { cur: 'A', groups: {} }, vanity: { cur: '1', groups: {} } };
+const proposals = { study: { cur: 'E', groups: {} }, vanity: { cur: '1', groups: {} } };      // 서재 기본 = E안 (19차, 사용자가 그린 배치)
 const propItems = [];
 H.studyPlans.forEach(p => { const g = new THREE.Group(); propG.add(g); proposals.study.groups[p.id] = g; p.items.forEach(it => { buildFaced(it, g); propItems.push(it); }); });
 H.vanitySpots.forEach(p => { const g = new THREE.Group(); propG.add(g); proposals.vanity.groups[p.id] = g; buildFaced(p.item, g); propItems.push(p.item); buildFaced(p.tv, g); propItems.push(p.tv); });

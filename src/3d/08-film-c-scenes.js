@@ -6,7 +6,7 @@ const CH = {
   entry: { id: 'entry', no: '01', name: '현관', en: 'ENTRANCE', desc: '유리 중문과 천장까지 닿는 신발장' },
   living: { id: 'living', no: '02', name: '거실', en: 'LIVING ROOM', kind: 'real', desc: '확장 발코니까지 이어지는 전면창, 리클라이너 소파와 77인치 TV' },
   kitchen: { id: 'kitchen', no: '03', name: '주방', en: 'KITCHEN · DINING', kind: 'calc', desc: '냉장고 깊이에 맞춘 상·하부장과 맞은편 키큰장' },
-  study: { id: 'study', no: '04', name: '서재', en: 'STUDY', kind: 'real', desc: '둘이 나란히 앉는 우드 스튜디오 (A안)' },
+  study: { id: 'study', no: '04', name: '서재', en: 'STUDY', kind: 'real', desc: '무인양품 SUS 선반과 둘이 앉는 200cm 책상' },
   closet: { id: 'closet', no: '05', name: '옷방', en: 'DRESSING ROOM', kind: 'real', desc: 'ㄱ자 시스템장과 스타일러 자리' },
   bed: { id: 'bed', no: '06', name: '침실', en: 'BEDROOM', kind: 'real', desc: '모션베드와 화장대, 저녁의 침실' },
 };
@@ -36,10 +36,11 @@ const camKitchen = fTrack([
   [8.5, 628, 346, 148, 850, 395, 118, 1],
 ], true, true);
 const camStudy = fTrack([
-  [0.0, 546, 181, 154, 700, 140, 122, 1],
-  [2.6, 616, 160, 154, 840, 82, 98, 1.06],
-  [5.6, 630, 142, 152, 868, 92, 94, 1.06],
-  [8.5, 646, 128, 152, 905, 104, 96, 1.06],
+  [0.0, 606, 180, 154, 640, 30, 124, 1],
+  [2.4, 626, 166, 154, 628, 40, 118, 1],
+  [4.6, 640, 150, 154, 975, 80, 82, 1.06],
+  [6.6, 660, 96, 152, 880, 182, 84, 1.06],
+  [8.5, 676, 46, 152, 850, 190, 86, 1.06],
 ], true, true);
 const camCloset = fTrack([
   [0.0, 646, 440, 152, 720, 600, 120, 1],
@@ -122,15 +123,16 @@ const SCENES = [
     },
     cues: [[0.6, s => (s.lt = lowerThird(CH.kitchen))]],
     update(tl) { fCamWalk(camKitchen(tl)); } },
-  // ---- 04 서재: A안만 보여 줌 (사용자 결정. 영상 내내 A안으로 고정 — filmSetup) ----
+  // ---- 04 서재: E안 (사용자가 그린 배치, 19차. 영상 내내 E안으로 고정 — filmSetup) ----
   { id: 'study', ch: CH.study, dur: 8.5, inside: true, night: false, fx: 'day',
     enter() {
       filmDoors(F_OPEN);
-      const it = id => H.studyPlans[0].items.find(q => q.id === id), box = id => bboxOf(it(id).poly);
-      const d = box('sA-d'), w = box('sA-w'), sb = box('sA-s');
-      callout([(d[0] + d[1]) / 2, d[3], it('sA-d').h + 2], 2.3, 4.7, '원목 책상 + 32인치 모니터 2대', `상판 ${d[1] - d[0]} × ${d[3] - d[2]} · 1인당 ${(d[1] - d[0]) / 2}`, { up: false, rise: 44 });
-      callout([w[1] - 34, w[3], it('sA-w').h0 + 4], 3.8, 6.0, '벽 선반 + 간접조명', '책상 위 · 바닥에서 150', { rise: 34 });
-      callout([sb[0], (sb[2] + sb[3]) / 2, it('sA-s').h + 2], 5.9, 8.0, '창 아래 장', `폭 ${sb[3] - sb[2]} × 깊이 ${sb[1] - sb[0]} × 높이 ${it('sA-s').h}`, { rise: 40 });
+      const it = id => H.studyPlans.find(p => p.id === 'E').items.find(q => q.id === id), box = id => bboxOf(it(id).poly);
+      const d = box('sE-d'), sl = box('sE-l'), s1 = box('sE-s1'), s2 = box('sE-s2');
+      callout([sl[1], (sl[2] + sl[3]) / 2, 160], 0.8, 3.2, '무인양품 SUS 선반 와이드 L', '860 × 410 × 1755 · 문 옆 벽', { side: 'r', rise: 30 });
+      callout([s1[0], s2[2], 80], 3.7, 5.8, '무인양품 SUS 선반 와이드 S × 2', '창 아래 · 높이 83 (창턱 112)', { rise: 44 });
+      callout([(d[0] + d[1]) / 2, (d[2] + d[3]) / 2, 74], 5.8, 7.8, '책상 + 32인치 모니터 2대', `${d[1] - d[0]} × ${d[3] - d[2]} · 1인당 ${(d[1] - d[0]) / 2}`, { up: false, rise: 30 });
+      callout([798, 97, 100], 6.8, 8.4, '허먼밀러 의자 × 2', '메시 업무용 의자 (모델 미정)', { rise: 56 });
     },
     cues: [[0.6, s => (s.lt = lowerThird(CH.study))]],
     update(tl) { fCamWalk(camStudy(tl)); } },

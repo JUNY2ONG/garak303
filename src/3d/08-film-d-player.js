@@ -24,7 +24,7 @@ function filmSetup() {            // 가림막이 화면을 다 덮은 뒤 한 �
   film.ready = true;
   state.wallPref = 'full'; furn.visible = true; dimG.visible = false;
   curtainSet('open', true);                                             // 영상에서는 커튼을 열어 둠
-  if (proposals.study.cur !== 'A') setProposal('study', 'A');          // 영상에서 서재는 A안만 (끝나면 보던 안으로 되돌림)
+  if (proposals.study.cur !== 'E') setProposal('study', 'E');          // 영상에서 서재는 E안 (사용자가 그린 배치, 19차). 끝나면 보던 안으로 되돌림
   camera.clearViewOffset(); viewOffY = 0; film.offKey = '';
 }
 function filmStep(now) {
